@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Para mi niña tiquita ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #4b3ca7, #2b145f);
+    font-family: Arial, sans-serif;
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+/* TÍTULO */
+h1 {
+    margin: 30px 15px;
+    font-size: 2.6em;
+    animation: latido 1.8s infinite;
+    text-shadow: 0 4px 12px rgba(0,0,0,0.5);
+}
+
+@keyframes latido {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.08); }
+    100% { transform: scale(1); }
+}
+
+.contenido {
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 10px;
+}
+
+/* TEXTO */
+.texto {
+    font-size: 1.3em;
+    line-height: 1.7;
+    margin: 25px auto 40px auto;
+    white-space: pre-line;
+    text-align: center;
+    text-shadow: 0 3px 10px rgba(0,0,0,0.55);
+}
+
+/* SLIDESHOW */
+.slideshow {
+    width: 100%;
+    height: 420px;
+    margin: 30px auto 40px auto;
+    position: relative;
+    display: none;
+}
+
+.slideshow img {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    border-radius: 22px;
+    opacity: 0;
+    transition: opacity 2s ease, transform 8s ease;
+    filter: brightness(1.05) saturate(1.1);
+}
+
+.slideshow img.activa {
+    opacity: 1;
+    transform: scale(1.04);
+}
+
+/* BOTÓN PLAY */
+.play-btn {
+    position: fixed;
+    bottom: 18px;
+    right: 18px;
+    width: 50px;
+    height: 50px;
+    background: rgba(255,255,255,0.9);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    color: #b66fd2;
+    cursor: pointer;
+    box-shadow: 0 6px 14px rgba(0,0,0,0.25);
+    z-index: 10;
+}
+
+/* CORAZONES */
+.corazon {
+    position: absolute;
+    animation: flotar linear infinite;
+    user-select: none;
+    opacity: 0.75;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.4));
+}
+
+@keyframes flotar {
+    from {
+        transform: translateY(110vh) scale(1);
+        opacity: 0.8;
+    }
+    to {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<h1>Para mi niña tiquita ❤️</h1>
+
+<div class="contenido">
+
+    <div id="texto" class="texto"></div>
+
+    <div class="slideshow" id="slideshow">
+        <img src="foto1.jpeg" class="activa">
+        <img src="foto2.jpeg">
+        <img src="foto3.jpeg">
+        <img src="foto4.jpeg">
+        <img src="foto5.jpeg">
+        <img src="foto6.jpeg">
+        <img src="foto7.jpeg">
+        <img src="foto8.jpeg">
+        <img src="foto9.jpeg">
+        <img src="foto10.jpeg">
+        <img src="foto11.jpeg">
+    </div>
+
+</div>
+
+<audio id="musica" loop>
+    <source src="musica.mp3" type="audio/mpeg">
+</audio>
+
+<div class="play-btn" id="playBtn" onclick="reproducirMusica()">▶️</div>
+
+<script>
+const mensaje = `Mi princesa, primero que nada quiero que sepas que yo te amoooo demasiado y daría incluso mi vida por ti.
+
+En serio, desde el primer instante que te vi, definitivamente mis ojos y mi corazón quedaron flechados de mucho amor que sintieron hacia ti y hasta el día de hoy siguen haciéndolo, y nunca dejaré de amarte como te amo, mucho mi niña hermosa.
+
+En toda mi vida nunca he llegado a amar a nadie de la misma forma que te amo a ti, porque siento que tú sí me entiendes, me comprendes y en serio siento que sí me amas mucho, y eso te lo agradezco demasiado.
+
+Definitivamente ya me quedó muy en claro que quiero quedarme contigo por el resto de mi vida y no me importa que seamos muy jóvenes.
+
+TÚ ERES EL AMOR DE MI VIDA, EN ESTA Y EN MILES DE VIDAS MÁS.
+ 
+Atte: El niño que te ama con todo su corazón 👑💘`;
+
+let i = 0;
+function escribirTexto() {
+    if (i < mensaje.length) {
+        document.getElementById("texto").innerHTML += mensaje.charAt(i);
+        i++;
+        setTimeout(escribirTexto, 38);
+    } else {
+        document.getElementById("slideshow").style.display = "block";
+        iniciarSlideshow();
+    }
+}
+escribirTexto();
+
+let index = 0;
+function iniciarSlideshow() {
+    const fotos = document.querySelectorAll(".slideshow img");
+    setInterval(() => {
+        fotos[index].classList.remove("activa");
+        index = (index + 1) % fotos.length;
+        fotos[index].classList.add("activa");
+    }, 5500);
+}
+
+function reproducirMusica() {
+    document.getElementById("musica").play();
+    document.getElementById("playBtn").style.display = "none";
+}
+
+// CORAZONES
+for (let i = 0; i < 22; i++) {
+    let c = document.createElement("div");
+    c.className = "corazon";
+    c.innerHTML = "💗";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.fontSize = (14 + Math.random() * 20) + "px";
+    c.style.animationDuration = (6 + Math.random() * 8) + "s";
+    document.body.appendChild(c);
+}
+</script>
+
+</body>
+</html>
